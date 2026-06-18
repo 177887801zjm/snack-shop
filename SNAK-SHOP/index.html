@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>零食小站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background-color: #FFF9F2;
+            color: #333333;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: #333333;
+        }
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FF9944;
+        }
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+        .nav-list li {
+            margin: 0 18px;
+            font-size: 16px;
+        }
+        .nav-list li a {
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+        .nav-list li a.active {
+            color: #FF9944;
+            font-weight: bold;
+        }
+        .nav-list li a:hover {
+            color: #FF9944;
+            background-color: #fff5eb;
+        }
+        .search-box {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .search-box:focus {
+            border-color: #FF9944;
+        }
+        /* 页面切换核心样式 */
+        .page {
+            display: none;
+        }
+        .page.show {
+            display: block;
+        }
+        .banner {
+            height: 360px;
+            background: linear-gradient(135deg, #FF9944, #FFB8C0);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+        .banner h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .banner p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        .page-title {
+            text-align: center;
+            font-size: 28px;
+            color: #FF9944;
+            margin: 30px 0;
+        }
+        .section-title {
+            font-size: 22px;
+            margin: 40px 0 20px;
+            padding-left: 12px;
+            border-left: 4px solid #FF9944;
+        }
+        .cate-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+        .cate-item {
+            width: 140px;
+            background: #fff;
+            padding: 20px 10px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .cate-item:hover {
+            transform: translateY(-5px);
+        }
+        .cate-item p {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #666666;
+        }
+        .card-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .food-card {
+            width: 220px;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .food-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .card-img {
+            width: 100%;
+            height: 160px;
+            background-color: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .card-text {
+            padding: 12px;
+        }
+        .card-text h4 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .tag {
+            display: inline-block;
+            background: #FFB8C0;
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-right: 5px;
+        }
+        .content {
+            background:#fff;
+            padding:40px;
+            border-radius:12px;
+            margin:30px 0;
+            line-height:2;
+        }
+        .box {
+            background:#fff;
+            padding:40px;
+            border-radius:12px;
+            margin:30px 0;
+        }
+        textarea {
+            width:100%;
+            height:150px;
+            padding:10px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            margin:15px 0;
+            resize:none;
+            outline: none;
+        }
+        textarea:focus {
+            border-color: #FF9944;
+        }
+        button {
+            background:#FF9944;
+            color:#fff;
+            border:none;
+            padding:10px 30px;
+            border-radius:20px;
+            cursor:pointer;
+            font-size:16px;
+            transition: 0.2s;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            background-color: #fff;
+            text-align: center;
+            color: #666666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <div class="logo">零食小站</div>
+            <ul class="nav-list">
+                <li><a href="#index" class="nav-link active" data-page="page-index">首页</a></li>
+                <li><a href="#fenlei" class="nav-link" data-page="page-fenlei">零食分类</a></li>
+                <li><a href="#ceping" class="nav-link" data-page="page-ceping">好物测评</a></li>
+                <li><a href="#bangdan" class="nav-link" data-page="page-bangdan">人气榜单</a></li>
+                <li><a href="#heji" class="nav-link" data-page="page-heji">零食合集</a></li>
+                <li><a href="#about" class="nav-link" data-page="page-about">关于我们</a></li>
+                <li><a href="#message" class="nav-link" data-page="page-message">留言互动</a></li>
+            </ul>
+            <input type="text" class="search-box" placeholder="搜索零食...">
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 首页 -->
+        <div id="page-index" class="page show">
+            <div class="banner">
+                <h1>美味零食，治愈日常小美好</h1>
+                <p>甄选地道美味，分享纯粹快乐</p>
+            </div>
+
+            <h2 class="section-title">零食分类</h2>
+            <div class="cate-list">
+                <div class="cate-item"><h3>坚果炒货</h3><p>香脆酥松，越嚼越上头</p></div>
+                <div class="cate-item"><h3>肉脯卤味</h3><p>肉香浓郁，解馋实力派</p></div>
+                <div class="cate-item"><h3>糖果巧克力</h3><p>甜润入心，治愈坏心情</p></div>
+                <div class="cate-item"><h3>糕点饼干</h3><p>松软绵密，饱腹又香甜</p></div>
+                <div class="cate-item"><h3>果干蜜饯</h3><p>鲜果浓缩，酸甜好滋味</p></div>
+                <div class="cate-item"><h3>膨化零食</h3><p>酥脆爽口，欢乐加倍</p></div>
+                <div class="cate-item"><h3>怀旧小吃</h3><p>重拾童年，回味旧时光</p></div>
+                <div class="cate-item"><h3>健康轻食</h3><p>低卡无负担，好吃更安心</p></div>
+            </div>
+
+            <h2 class="section-title">🔥 当下爆款</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/pistachio.jpg" alt="盐焗开心果">
+                    </div>
+                    <div class="card-text">
+                        <h4>盐焗开心果</h4>
+                        <span class="tag">爆款</span>
+                        <p>咸香酥脆，果仁饱满</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/pecan.jpg" alt="奶油碧根果仁">
+                    </div>
+                    <div class="card-text">
+                        <h4>奶油碧根果仁</h4>
+                        <span class="tag">解馋</span>
+                        <p>奶香浓郁，果肉绵密清甜</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/sour-candy.jpg" alt="酸砂软糖">
+                    </div>
+                    <div class="card-text">
+                        <h4>酸砂软糖</h4>
+                        <span class="tag">高颜值</span>
+                        <p>表层酸砂，内里Q弹酸甜</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/duck-neck.jpg" alt="卤味鸭脖">
+                    </div>
+                    <div class="card-text">
+                        <h4>卤味鸭脖</h4>
+                        <span class="tag">香辣</span>
+                        <p>筋道耐嚼，卤香醇厚</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">✨ 新品推荐</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/cookie.jpg" alt="曲奇饼干">
+                    </div>
+                    <div class="card-text">
+                        <h4>曲奇饼干</h4>
+                        <span class="tag">新品</span><span class="tag">美味</span>
+                        <p>奶香醇厚，酥松香甜</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/mango-dry.jpg" alt="芒果干">
+                    </div>
+                    <div class="card-text">
+                        <h4>芒果干</h4>
+                        <span class="tag">新品</span>
+                        <p>果肉厚实，酸甜有嚼劲</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/butterfly-pastry.jpg" alt="蝴蝶酥">
+                    </div>
+                    <div class="card-text">
+                        <h4>蝴蝶酥</h4>
+                        <span class="tag">新品</span>
+                        <p>层层酥脆，奶香清甜</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/cashew.jpg" alt="紫衣腰果仁">
+                    </div>
+                    <div class="card-text">
+                        <h4>紫衣腰果仁</h4>
+                        <span class="tag">新品</span><span class="tag">耐吃</span>
+                        <p>紫衣锁鲜，香脆原味</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">📝 精选测评</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/butterfly-pastry.jpg" alt="网红零食测评">
+                    </div>
+                    <div class="card-text">
+                        <h4>网红零食实测避坑指南</h4>
+                        <p>多款零食口感、性价比深度测评</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/suanniu.jpg" alt="怀旧零食测评">
+                    </div>
+                    <div class="card-text">
+                        <h4>怀旧零食大盘点</h4>
+                        <p>带你重温80、90后的童年味道</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 零食分类页面（已恢复） -->
+        <div id="page-fenlei" class="page">
+            <h1 class="page-title">精选零食分类｜找到属于你的心动美味</h1>
+            <h2 class="section-title">全部分类</h2>
+            <div class="cate-list">
+                <div class="cate-item"><h3>坚果炒货</h3><p>香脆酥松，越嚼越上头</p></div>
+                <div class="cate-item"><h3>肉脯卤味</h3><p>肉香浓郁，解馋实力派</p></div>
+                <div class="cate-item"><h3>糖果巧克力</h3><p>甜润入心，治愈坏心情</p></div>
+                <div class="cate-item"><h3>糕点饼干</h3><p>松软绵密，饱腹又香甜</p></div>
+                <div class="cate-item"><h3>果干蜜饯</h3><p>鲜果浓缩，酸甜好滋味</p></div>
+                <div class="cate-item"><h3>膨化零食</h3><p>酥脆爽口，欢乐加倍</p></div>
+                <div class="cate-item"><h3>怀旧小吃</h3><p>重拾童年，回味旧时光</p></div>
+                <div class="cate-item"><h3>健康轻食</h3><p>低卡无负担，好吃更安心</p></div>
+            </div>
+            <h2 class="section-title">坚果炒货 精选</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/badanmu.jpg" alt="奶香巴旦木">
+                    </div>
+                    <div class="card-text"><h4>奶香巴旦木</h4><span class="tag">解馋</span><p>颗粒饱满，口感香脆</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/hetao.jpg" alt="原味核桃">
+                    </div>
+                    <div class="card-text"><h4>原味核桃</h4><span class="tag">营养</span><p>果仁厚实，自然原香</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/pistachio.jpg" alt="盐焗开心果">
+                    </div>
+                    <div class="card-text"><h4>盐焗开心果</h4><span class="tag">解馋</span><p>咸香酥脆，果仁饱满</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/pecan.jpg" alt="奶油碧根果仁">
+                    </div>
+                    <div class="card-text"><h4>奶油碧根果仁</h4><span class="tag">解馋</span><p>奶香浓郁，果仁饱满</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/cashew.jpg" alt="紫衣腰果仁">
+                    </div>
+                    <div class="card-text"><h4>紫衣腰果仁</h4><span class="tag">营养</span><p>紫衣锁鲜，香脆原味</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">肉脯卤味 精选</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/zhuroufu.jpg" alt="网红猪肉脯">
+                    </div>
+                    <div class="card-text"><h4>网红猪肉脯</h4><span class="tag">爆款</span><p>肉质紧实，追剧必备小零食</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/chicken-frame.jpg" alt="辣卤味鸡架">
+                    </div>
+                    <div class="card-text"><h4>辣卤味鸡架</h4><span class="tag">香辣</span><p>卤香入骨，鲜辣过瘾</p></div>
+               </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/duck-neck.jpg" alt="卤味鸭脖">
+                    </div>
+                    <div class="card-text"><h4>卤味鸭脖</h4><span class="tag">卤香</span><p>筋道耐嚼，卤香醇厚</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/duck-wing.jpg" alt="辣卤鸭翅">
+                    </div>
+                    <div class="card-text"><h4>辣卤鸭翅</h4><span class="tag">香辣</span><p>皮弹肉嫩，鲜辣爽口</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">糖果巧克力 精选</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/choco-roll.jpg" alt="巧克力夹心卷">
+                    </div>
+                    <div class="card-text"><h4>巧克力夹心卷</h4><span class="tag">美味</span><p>薄卷酥脆，夹心丝滑香浓</p></div> 
+               </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/sour-candy.jpg" alt="酸砂软糖">
+                    </div>
+                    <div class="card-text"><h4>酸砂软糖</h4><span class="tag">酸甜</span><p>表层酸砂，内里Q弹酸甜</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/fruit-candy.jpg" alt="果味软糖">
+                    </div>
+                    <div class="card-text"><h4>果味软糖</h4><span class="tag">香甜</span><p>果香纯正，软糯Q弹</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/dark-choco.jpg" alt="黑巧">
+                    </div>
+                    <div class="card-text"><h4>黑巧</h4><span class="tag">浓郁</span><p>醇厚微苦，丝滑回甘</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">糕点饼干 精选</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/mung-cake.jpg" alt="冰绿豆糕">
+                    </div>
+                    <div class="card-text"><h4>冰绿豆糕</h4><span class="tag">营养</span><p>绵密冰润，绿豆清香</p></div> 
+               </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/yolk-pastry.jpg" alt="蛋黄酥">
+                    </div>
+                    <div class="card-text"><h4>蛋黄酥</h4><span class="tag">营养</span><p>外皮酥松，咸甜交融</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/snow-crisp.jpg" alt="雪花酥">
+                    </div>
+                    <div class="card-text"><h4>雪花酥</h4><span class="tag">松软</span><p>松软绵柔，口感丰富</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/butterfly-pastry.jpg" alt="蝴蝶酥">
+                    </div>
+                    <div class="card-text"><h4>蝴蝶酥</h4><span class="tag">酥脆</span><p>层层酥脆，奶香清甜</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">果干蜜饯 精选</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/apricot-dry.jpg" alt="杏干">
+                    </div>
+                    <div class="card-text"><h4>杏干</h4><span class="tag">酸甜</span><p>果肉紧实，酸甜适口</p></div>
+               </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/mango-dry.jpg" alt="芒果干">
+                    </div>
+                    <div class="card-text"><h4>芒果干</h4><span class="tag">酸甜</span><p>果肉厚实，酸甜有嚼劲</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/prune.jpg" alt="无核西梅干">
+                    </div>
+                    <div class="card-text"><h4>无核西梅干</h4><span class="tag">营养</span><p>软糯酸甜，无核便捷</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/fig-dry.jpg" alt="无花果干">
+                    </div>
+                    <div class="card-text"><h4>无花果干</h4><span class="tag">香甜</span><p>果肉绵韧，清甜自然</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">膨化食品 精选</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/potato-chip.jpg" alt="薯片">
+                    </div>
+                    <div class="card-text"><h4>薯片</h4><span class="tag">酥脆</span><p>薄脆鲜香，口感爽脆</p></div>
+               </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/onion-ring.jpg" alt="洋葱圈">
+                    </div>
+                    <div class="card-text"><h4>洋葱圈</h4><span class="tag">风味</span><p>酥香浓郁，风味独特</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/corn-chip.jpg" alt="玉米片">
+                    </div>
+                    <div class="card-text"><h4>玉米片</h4><span class="tag">健康</span><p>谷物原香，薄脆不腻</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">怀旧小零食 精选</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/maltesers.jpg" alt="西瓜泡泡糖">
+                    </div>
+                    <div class="card-text"><h4>西瓜泡泡糖</h4><span class="tag">怀旧</span><p>童年回忆</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/latiao.jpg" alt="小辣条">
+                    </div>
+                    <div class="card-text"><h4>小辣条</h4><span class="tag">怀旧</span><p>童年回忆</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/wucaishen.jpg" alt="五彩绳">
+                    </div>
+                    <div class="card-text"><h4>五彩绳</h4><span class="tag">怀旧</span><p>童年回忆</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/cong.jpg" alt="一根葱">
+                    </div>
+                    <div class="card-text"><h4>一根葱</h4><span class="tag">怀旧</span><p>童年回忆</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/yu.jpg" alt="香芋奶糖">
+                    </div>
+                    <div class="card-text"><h4>香芋奶糖</h4><span class="tag">怀旧</span><p>童年回忆</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/suanniu.jpg" alt="酸妞">
+                    </div>
+                    <div class="card-text"><h4>酸妞</h4><span class="tag">怀旧</span><p>童年回忆</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/labaicai.jpg" alt="辣白菜">
+                    </div>
+                    <div class="card-text"><h4>辣白菜</h4><span class="tag">怀旧</span><p>童年回忆</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">低脂零食 精选</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/xiong.jpg" alt="低脂鸡胸肉">
+                    </div>
+                    <div class="card-text"><h4>低脂鸡胸肉</h4><span class="tag">营养</span><p>健康低脂</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/bing.jpg" alt="五黑桑葚饼">
+                    </div>
+                    <div class="card-text"><h4>五黑桑葚饼</h4><span class="tag">营养</span><p>浓郁五黑，融合果香</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 好物测评 -->
+        <div id="page-ceping" class="page">
+            <h1 class="page-title">零食测评馆｜真实试吃，良心种草</h1>
+            <h2 class="section-title">新品实测</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/yolk-pastry.jpg" alt="蛋黄酥">
+                    </div>
+                    <div class="card-text"><h4>蛋黄酥口感实测</h4><p>口感、配料、性价比全面解析</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/fruit-candy.jpg" alt="果味软糖">
+                    </div>
+                    <div class="card-text"><h4>网红果干软糖组合体验</h4><p>多种口味对比，真实评价</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">红黑避坑榜单</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/biken.jpg" alt="避坑指南">
+                    </div>
+                    <div class="card-text"><h4>网红零食实测避坑指南</h4><p>多款零食口感、性价比深度测评</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">零食创意吃法</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/snow-crisp.jpg" alt="雪花酥">
+                    </div>
+                    <div class="card-text"><h4>零食花样搭配教程</h4><p>解锁零食全新吃法，趣味十足</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 人气榜单 -->
+        <div id="page-bangdan" class="page">
+            <h1 class="page-title">零食人气榜｜全网口碑美味汇总</h1>
+            <h2 class="section-title">月度热销榜</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/pistachio.jpg" alt="盐焗开心果">
+                    </div>
+                    <div class="card-text"><h4>盐焗开心果</h4><span class="tag">爆款</span><p>销量榜首，人人都爱</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/pecan.jpg" alt="奶油碧根果仁">
+                    </div>
+                    <div class="card-text"><h4>奶油碧根果仁</h4><span class="tag">热销</span><p>经典坚果，回购不断</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">口碑好评榜</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/fruit-candy.jpg" alt="果味软糖">
+                    </div>
+                    <div class="card-text"><h4>果味软糖</h4><span class="tag">高颜值</span><p>果香浓郁，好评满满</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/mango-dry.jpg" alt="芒果干">
+                    </div>
+                    <div class="card-text"><h4>芒果干</h4><span class="tag">高颜值</span><p>果肉厚实，好评满满</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/sour-candy.jpg" alt="酸砂软糖">
+                    </div>
+                    <div class="card-text"><h4>酸砂软糖</h4><span class="tag">高颜值</span><p>Q弹酸甜，好评满满</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">小众宝藏榜</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/yolk-pastry.jpg" alt="蛋黄酥">
+                    </div>
+                    <div class="card-text"><h4>蛋黄酥</h4><span class="tag">小众</span><p>低调美味，一试难忘</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/butterfly-pastry.jpg" alt="蝴蝶酥">
+                    </div>
+                    <div class="card-text"><h4>蝴蝶酥</h4><span class="tag">小众</span><p>低调美味，一试难忘</p></div>
+                </div>
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/prune.jpg" alt="无核西梅干">
+                    </div>
+                    <div class="card-text"><h4>无核西梅干</h4><span class="tag">小众</span><p>低调美味，软糯酸甜</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">新人必入榜</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/duck-wing.jpg" alt="辣卤鸭翅">
+                    </div>
+                    <div class="card-text"><h4>辣卤鸭翅</h4><span class="tag">入门</span><p>入门首选，香辣过瘾</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 零食合集 -->
+        <div id="page-heji" class="page">
+            <h1 class="page-title">场景零食推荐｜按需解锁解馋好物</h1>
+            <h2 class="section-title">追剧零食合集</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/potato-chip.jpg" alt="薯片">
+                    </div>
+                    <div class="card-text"><h4>酥脆膨化组合</h4><span class="tag">酥脆</span><p>薄脆鲜香，口感爽脆</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">宿舍囤货合集</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/corn-chip.jpg" alt="玉米片">
+                    </div>
+                    <div class="card-text"><h4>平价零食组合</h4><span class="tag">高性价比</span><p>酥香浓郁，风味独特</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">办公室小食合集</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/fig-dry.jpg" alt="无花果干">
+                    </div>
+                    <div class="card-text"><h4>独立包装小点心</h4><span class="tag">健康</span><p>谷物原香，薄脆不腻</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">出游便携零食</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/zhuroufu.jpg" alt="猪肉脯">
+                    </div>
+                    <div class="card-text"><h4>便携零食包</h4><span class="tag">便携</span><p>薄卷酥脆，夹心丝滑香浓</p></div>
+                </div>
+            </div>
+            <h2 class="section-title">儿童安心零食</h2>
+            <div class="card-wrap">
+                <div class="food-card">
+                    <div class="card-img">
+                        <img src="images/cashew.jpg" alt="腰果">
+                    </div>
+                    <div class="card-text"><h4>儿童营养小零食</h4><span class="tag">健康</span><p>脆芯裹巧，香甜酥脆</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关于我们 -->
+        <div id="page-about" class="page">
+            <div class="content">
+                <h2>关于零食小站｜用心分享每一份美味</h2>
+                <p>欢迎来到零食小站！本站专注发掘全网优质休闲零食，从经典怀旧老味到新潮网红小食，从解馋重口零食到轻盈健康轻食，全部真实整理、客观分享。</p>
+                <p>我们坚持「只推荐好吃、高性价比、值得入手」的零食，希望用一口口美味，治愈学习、工作与生活中的琐碎疲惫，让每一个日常都充满小欢喜。</p>
+            </div>
+        </div>
+
+        <!-- 留言互动 -->
+        <div id="page-message" class="page">
+            <div class="box">
+                <h2>留言专区｜分享你的爱吃与建议</h2>
+                <p>欢迎在此留言！分享你最爱的零食、想要测评的品类，或是对网站的建议，我会及时查看与回复～</p>
+                <textarea placeholder="请输入留言内容..."></textarea>
+                <br>
+                <button>提交留言</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>©2026 零食小站 版权所有 | 个人零食分享展示网站 仅供学习展示</p>
+    </footer>
+
+    <script>
+        // 单页面切换逻辑
+        const links = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        links.forEach(link => {
+            link.addEventListener('click', function(e){
+                e.preventDefault();
+                // 移除所有激活样式
+                links.forEach(item => item.classList.remove('active'));
+                pages.forEach(page => page.classList.remove('show'));
+                // 添加当前激活样式
+                this.classList.add('active');
+                const targetPage = this.getAttribute('data-page');
+                document.getElementById(targetPage).classList.add('show');
+            });
+        });
+    </script>
+</body>
+</html>
